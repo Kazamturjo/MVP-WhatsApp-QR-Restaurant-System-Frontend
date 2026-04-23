@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: #0d0d0a;
+    color: #f5f0e8;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: #111; }
+  ::-webkit-scrollbar-thumb { background: #c8a96e; border-radius: 4px; }
+}
+
+@layer utilities {
+  .font-display { font-family: 'Playfair Display', serif; }
+  .font-mono-custom { font-family: 'DM Mono', monospace; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+@keyframes toastAnim {
+  0%   { transform: translateX(-50%) translateY(30px); opacity: 0; }
+  15%  { transform: translateX(-50%) translateY(0);    opacity: 1; }
+  85%  { transform: translateX(-50%) translateY(0);    opacity: 1; }
+  100% { transform: translateX(-50%) translateY(30px); opacity: 0; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.animate-fade-up   { animation: fadeUp 0.42s ease both; }
+.animate-slide-in  { animation: slideInRight 0.3s ease; }
+.animate-toast     { animation: toastAnim 3.4s ease forwards; }
+.animate-spin-fast { animation: spin 0.7s linear infinite; }
+
+.item-card:hover .item-thumb { transform: scale(1.07); }
+.btn-gold:hover:not(:disabled) { filter: brightness(1.12); transform: translateY(-1px); }
+.btn-gold:active:not(:disabled) { transform: translateY(0); }

@@ -10,6 +10,7 @@ import AdminSettings from "./pages/AdminSettings";
 export default function App() {
   return (
     <Routes>
+      {/* Customer side */}
       <Route path="/menu" element={<MenuPage />} />
 
       {/* Admin side */}
